@@ -61,14 +61,14 @@ public class ThirdPersonOrbitCamera : MonoBehaviour
         {
             isOrbiting = Mouse.current.rightButton.isPressed;
             Vector2 delta = Mouse.current.delta.ReadValue();
-            mouseX = delta.x * 0.1f;
-            mouseY = delta.y * 0.1f;
+            mouseX = delta.x;
+            mouseY = delta.y;
 
             float rawScroll = Mouse.current.scroll.ReadValue().y;
             if (Mathf.Abs(rawScroll) > 0.01f)
             {
                 // Normalize scroll wheel notches across various mouse drivers
-                scroll = Mathf.Sign(rawScroll) * Mathf.Max(1.0f, Mathf.Abs(rawScroll) / 120.0f);
+                scroll = Mathf.Sign(rawScroll) * Mathf.Clamp(Mathf.Abs(rawScroll) / 120.0f, 0.5f, 2.0f);
             }
         }
 
@@ -80,8 +80,8 @@ public class ThirdPersonOrbitCamera : MonoBehaviour
         }
 #else
         isOrbiting = Input.GetMouseButton(1);
-        mouseX = Input.GetAxis("Mouse X");
-        mouseY = Input.GetAxis("Mouse Y");
+        mouseX = Input.GetAxis("Mouse X") * 12f;
+        mouseY = Input.GetAxis("Mouse Y") * 12f;
 
         float rawScroll = Input.GetAxis("Mouse ScrollWheel");
         if (Mathf.Abs(rawScroll) > 0.001f)
@@ -93,19 +93,20 @@ public class ThirdPersonOrbitCamera : MonoBehaviour
         if (Input.GetKey(KeyCode.Minus) || Input.GetKey(KeyCode.KeypadMinus)) keyZoom -= 1f;
 #endif
 
-        // Right-click orbit rotation
+        // Right-click orbit rotation (frame-rate independent, calibrated sensitivity)
         if (isOrbiting)
         {
-            currentX += mouseX * xSpeed * Time.deltaTime * 50f;
-            currentY -= mouseY * ySpeed * Time.deltaTime * 50f;
+            currentX += mouseX * (xSpeed * 0.002f);
+            currentY -= mouseY * (ySpeed * 0.002f);
         }
 
         currentY = Mathf.Clamp(currentY, yMinLimit, yMaxLimit);
 
-        // Apply mouse scroll wheel zoom
+        // Apply mouse scroll wheel zoom (proportional to distance for smooth close-up & panoramic control)
         if (Mathf.Abs(scroll) > 0.001f)
         {
-            targetDistance -= scroll * zoomStep;
+            float dynamicStep = Mathf.Max(0.3f, targetDistance * 0.14f) * (zoomStep / 1.6f);
+            targetDistance -= scroll * dynamicStep;
         }
 
         // Apply keyboard zoom (+ / -)

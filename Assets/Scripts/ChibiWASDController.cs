@@ -382,7 +382,7 @@ public class ChibiWASDController : MonoBehaviour
             if (Keyboard.current.aKey.isPressed || Keyboard.current.leftArrowKey.isPressed) h -= 1f;
             sprint = Keyboard.current.leftShiftKey.isPressed;
             jump = Keyboard.current.spaceKey.wasPressedThisFrame;
-            wavePressed = Keyboard.current.eKey.wasPressedThisFrame || Keyboard.current.digit1Key.wasPressedThisFrame || Keyboard.current.gKey.wasPressedThisFrame;
+            wavePressed = Keyboard.current.gKey.wasPressedThisFrame || Keyboard.current.digit1Key.wasPressedThisFrame;
             tiltPressed = Keyboard.current.qKey.wasPressedThisFrame || Keyboard.current.digit2Key.wasPressedThisFrame;
             smileToggled = Keyboard.current.fKey.wasPressedThisFrame || Keyboard.current.digit3Key.wasPressedThisFrame;
         }
@@ -391,7 +391,7 @@ public class ChibiWASDController : MonoBehaviour
         v = Input.GetAxisRaw("Vertical");
         sprint = Input.GetKey(KeyCode.LeftShift);
         jump = Input.GetKeyDown(KeyCode.Space);
-        wavePressed = Input.GetKeyDown(KeyCode.E) || Input.GetKeyDown(KeyCode.Alpha1) || Input.GetKeyDown(KeyCode.G);
+        wavePressed = Input.GetKeyDown(KeyCode.G) || Input.GetKeyDown(KeyCode.Alpha1);
         tiltPressed = Input.GetKeyDown(KeyCode.Q) || Input.GetKeyDown(KeyCode.Alpha2);
         smileToggled = Input.GetKeyDown(KeyCode.F) || Input.GetKeyDown(KeyCode.Alpha3);
 #endif
@@ -549,11 +549,11 @@ public class ChibiWASDController : MonoBehaviour
             string info = "Chibi Controls:\n" +
                           "- W, A, S, D : Walk   |   Left Shift : Run\n" +
                           "- Space : Jump        |   Scroll / (+ / -) : Zoom In & Out\n" +
-                          "- Right-Click + Move  : Orbit 360° / Look Up at Sky\n" +
-                          "- E / F : Inspect Lore / Greet in Newari\n" +
-                          "- Q : Cute Head Tilt  |   F : Toggle Smile [" + smileState + "]";
+                          "- Right-Click + Drag  : Orbit 360° / Look Up at Sky\n" +
+                          "- E : Claim / Read Lore Relic\n" +
+                          "- G (or 1) : Wave & Greet   |   Q (or 2) : Head Tilt   |   F (or 3) : Smile [" + smileState + "]";
 
-            GUI.Box(new Rect(15, 15, 430, 115), info, style);
+            GUI.Box(new Rect(15, 15, 510, 122), info, style);
         }
 
         // Draw Floating Speech Bubble above ChibiGirl's head when speaking Newari!

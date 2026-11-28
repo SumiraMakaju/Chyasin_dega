@@ -320,11 +320,11 @@ public class HeritageLoreManager : MonoBehaviour
 #if ENABLE_INPUT_SYSTEM
         if (Keyboard.current != null)
         {
-            interactPressed = Keyboard.current.eKey.wasPressedThisFrame || Keyboard.current.fKey.wasPressedThisFrame || Keyboard.current.spaceKey.wasPressedThisFrame;
+            interactPressed = Keyboard.current.eKey.wasPressedThisFrame;
             closePressed = Keyboard.current.escapeKey.wasPressedThisFrame;
         }
 #else
-        interactPressed = Input.GetKeyDown(KeyCode.E) || Input.GetKeyDown(KeyCode.F) || Input.GetKeyDown(KeyCode.Space);
+        interactPressed = Input.GetKeyDown(KeyCode.E);
         closePressed = Input.GetKeyDown(KeyCode.Escape);
 #endif
 
@@ -611,8 +611,8 @@ public class HeritageLoreManager : MonoBehaviour
         GUI.DrawTexture(promptRect, promptBgTex);
         DrawGoldBorder(promptRect, 2.5f);
 
-        string action = entry.isDiscovered ? "READ AGAIN" : "DISCOVER NEW RELIC";
-        string text = $"[ E or F ] {action}: {entry.title}";
+        string action = entry.isDiscovered ? "READ AGAIN" : "CLAIM RELIC";
+        string text = $"[ E ] {action}: {entry.title}";
         GUI.Label(promptRect, text, promptStyle);
     }
 
