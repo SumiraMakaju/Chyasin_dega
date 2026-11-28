@@ -136,3 +136,8 @@ crashlytics-build.properties
 
 # Auto-generated cache in Assets folder
 /[Aa]ssets/[Ss]ceneDependencyCache*
+
+
+# Large 3D Gaussian Splatting point clouds (>100MB GitHub limit)
+*.ply
+*.ply.meta
