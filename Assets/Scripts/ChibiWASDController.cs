@@ -1,4 +1,4 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using UnityEngine;
 #if ENABLE_INPUT_SYSTEM
 using UnityEngine.InputSystem;
@@ -120,6 +120,13 @@ public class ChibiWASDController : MonoBehaviour
                 skyMat.name = "M_AnimatedCloudsSky_Runtime";
                 RenderSettings.skybox = skyMat;
                 DynamicGI.UpdateEnvironment();
+            }
+
+            // Ensure Mountain Top Environment (Cliffs, Himalayan Pine Trees & Sea of Clouds) is active
+            if (FindAnyObjectByType<MountainEnvironmentBuilder>() == null)
+            {
+                GameObject mtn = new GameObject("Mountain_Environment_Builder");
+                mtn.AddComponent<MountainEnvironmentBuilder>();
             }
 
             foreach (Transform child in transform)
@@ -349,6 +356,15 @@ public class ChibiWASDController : MonoBehaviour
     {
         if (!Application.isPlaying) return;
 
+        // If the Heritage Lore Codex modal is open, pause movement so A/D switch lore tabs
+        if (HeritageLoreManager.Instance != null && HeritageLoreManager.Instance.isCodexOpen)
+        {
+            velocity.y = 0f;
+            PlayAnim("idle", 0.2f);
+            UpdateFacialExpressions();
+            return;
+        }
+
         float h = 0f;
         float v = 0f;
         bool sprint = false;
@@ -532,11 +548,12 @@ public class ChibiWASDController : MonoBehaviour
             string smileState = smiling ? "ON" : "OFF";
             string info = "Chibi Controls:\n" +
                           "- W, A, S, D : Walk   |   Left Shift : Run\n" +
-                          "- Space : Jump        |   Right-Click + Mouse : Look Up/Around\n" +
-                          "- E / G : Greet in Newari (Wave + Speak!)\n" +
+                          "- Space : Jump        |   Scroll / (+ / -) : Zoom In & Out\n" +
+                          "- Right-Click + Move  : Orbit 360° / Look Up at Sky\n" +
+                          "- E / F : Inspect Lore / Greet in Newari\n" +
                           "- Q : Cute Head Tilt  |   F : Toggle Smile [" + smileState + "]";
 
-            GUI.Box(new Rect(15, 15, 410, 100), info, style);
+            GUI.Box(new Rect(15, 15, 430, 115), info, style);
         }
 
         // Draw Floating Speech Bubble above ChibiGirl's head when speaking Newari!

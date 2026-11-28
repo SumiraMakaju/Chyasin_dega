@@ -28,17 +28,21 @@ Material:
     - _CloudCoverage: 0.48
     - _CloudScale: 0.55
     - _CloudSoftness: 0.16
-    - _SunBloom: 0.3
+    - _MountainHeight: 0.09
+    - _SnowLine: 0.035
+    - _SunBloom: 0.35
     - _SunSize: 0.025
     - _WindSpeed: 0.025
     m_Colors:
     - _CloudColor: {r: 1, g: 1, b: 1, a: 1}
-    - _CloudShadowColor: {r: 0.65, g: 0.7, b: 0.78, a: 1}
-    - _GroundColor: {r: 0.45, g: 0.42, b: 0.4, a: 1}
-    - _HorizonColor: {r: 0.78, g: 0.86, b: 0.94, a: 1}
+    - _CloudShadowColor: {r: 0.64, g: 0.7, b: 0.78, a: 1}
+    - _GroundColor: {r: 0.82, g: 0.87, b: 0.94, a: 1}
+    - _HorizonColor: {r: 0.75, g: 0.84, b: 0.94, a: 1}
+    - _MountainColor: {r: 0.16, g: 0.22, b: 0.32, a: 1}
+    - _SnowColor: {r: 0.96, g: 0.98, b: 1, a: 1}
     - _SunColor: {r: 1, g: 0.96, b: 0.88, a: 1}
     - _SunDirection: {r: 0.5, g: 0.65, b: 0.55, a: 0}
-    - _TopColor: {r: 0.24, g: 0.54, b: 0.89, a: 1}
+    - _TopColor: {r: 0.2, g: 0.48, b: 0.85, a: 1}
     - _WindDirection: {r: 1, g: 0.25, b: 0.6, a: 0.75}
   m_BuildTextureStacks: []
   m_AllowLocking: 1

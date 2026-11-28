@@ -159,6 +159,50 @@ public static class AutoSceneFixer
                 EditorUtility.SetDirty(mainCam.gameObject);
                 EditorUtility.SetDirty(orbit);
             }
+
+            // 6. Hook up Gamified Heritage Lore Manager
+            GameObject loreObj = GameObject.Find("Heritage_Lore_System");
+            if (loreObj == null)
+            {
+                loreObj = new GameObject("Heritage_Lore_System");
+            }
+            HeritageLoreManager loreMgr = loreObj.GetComponent<HeritageLoreManager>();
+            if (loreMgr == null)
+            {
+                loreMgr = loreObj.AddComponent<HeritageLoreManager>();
+            }
+            loreMgr.playerTransform = chibi.transform;
+            loreMgr.loreEntries.Clear(); // Force refresh to new perimeter coordinates
+
+            // Clean up old scene totems if present so they respawn freshly in 3 directions
+            foreach (GameObject oldTotem in GameObject.FindObjectsByType<GameObject>(FindObjectsSortMode.None))
+            {
+                if (oldTotem.name.StartsWith("Heritage_Totem_"))
+                {
+                    Object.DestroyImmediate(oldTotem);
+                }
+            }
+
+            EditorUtility.SetDirty(loreObj);
+            EditorUtility.SetDirty(loreMgr);
+
+            // 7. Clean up any conflicting procedural cliff meshes and spawn REAL Forst Conifers
+            GameObject oldMtn = GameObject.Find("Mountain_Top_Environment");
+            if (oldMtn != null) Object.DestroyImmediate(oldMtn);
+
+            GameObject mtnObj = GameObject.Find("Mountain_Environment_Builder");
+            if (mtnObj == null)
+            {
+                mtnObj = new GameObject("Mountain_Environment_Builder");
+            }
+            MountainEnvironmentBuilder mtnBuilder = mtnObj.GetComponent<MountainEnvironmentBuilder>();
+            if (mtnBuilder == null)
+            {
+                mtnBuilder = mtnObj.AddComponent<MountainEnvironmentBuilder>();
+            }
+            mtnBuilder.BuildEnvironment();
+            EditorUtility.SetDirty(mtnObj);
+            EditorUtility.SetDirty(mtnBuilder);
         }
 
         EditorSceneManager.MarkSceneDirty(EditorSceneManager.GetActiveScene());
