@@ -62,17 +62,19 @@ public class ChibiWASDController : MonoBehaviour
     private string activeSpeechNewari = "";
     private string activeSpeechEnglish = "";
 
+    private Font speechBubbleFont;
+
     private readonly string[] newariLines = new string[]
     {
-        "à¤œà¥à¤µà¤œà¤²à¤ªà¤¾! à¤¯à¤² à¤²à¤¾à¤¯à¥à¤•à¥‚à¤‡ à¤²à¤¸à¤•à¥à¤¸! (Jwojalapa!)",
-        "à¤¥à¥à¤µ à¤šà¥à¤¯à¤¾à¤¸à¤¿à¤‚ à¤¦à¥‡à¤—à¤ƒ à¤–à¤ƒ â€” à¤šà¥à¤¯à¤¾à¤—à¥‚ à¤•à¥à¤‚ à¤¦à¥à¤—à¥ à¤¦à¥‡à¤—à¤ƒ!",
-        "à¤¸à¥à¤­à¤¾à¤¯à¥! (Subhay!) à¤œà¤¿ à¤¨à¤¾à¤ª à¤šà¤¾à¤ƒà¤¹à¥à¤¯à¥‚à¤—à¥à¤²à¥€ à¤¯à¤•à¥à¤µ à¤¸à¥à¤­à¤¾à¤¯à¥!"
+        "ज्वजलपा! यल लाय्कूइ लसकुस! (Jwojalapa!)",
+        "थ्व च्यासिं देगः खः, च्यागू कुं दुगु देगः!",
+        "सुभाय्! (Subhay!) जि नाप चाःह्यूगुली यक्व सुभाय्!"
     };
 
     private readonly string[] englishLines = new string[]
     {
         "Greetings! Welcome to Yala (Patan) Durbar Square!",
-        "This is Chyasingh Dega â€” the 1723 AD octagonal temple!",
+        "This is Chyasingh Dega, the 1723 AD octagonal temple!",
         "Thank you so much for exploring our heritage with me!"
     };
 
@@ -557,12 +559,13 @@ public class ChibiWASDController : MonoBehaviour
 
             if (screenPos.z > 0f)
             {
-                float guiY = Screen.height - screenPos.y;
-                float boxWidth = 380f;
-                float boxHeight = 64f;
-                Rect bubbleRect = new Rect(screenPos.x - boxWidth * 0.5f, guiY - boxHeight - 15f, boxWidth, boxHeight);
+                if (speechBubbleFont == null)
+                {
+                    speechBubbleFont = Font.CreateDynamicFontFromOSFont(new string[] { "Nirmala UI", "Mangal", "Noto Sans Devanagari", "Arial" }, 14);
+                }
 
                 GUIStyle bubbleStyle = new GUIStyle(GUI.skin.box);
+                if (speechBubbleFont != null) bubbleStyle.font = speechBubbleFont;
                 bubbleStyle.fontSize = 14;
                 bubbleStyle.fontStyle = FontStyle.Bold;
                 bubbleStyle.alignment = TextAnchor.MiddleCenter;
@@ -571,6 +574,10 @@ public class ChibiWASDController : MonoBehaviour
                 bubbleStyle.padding = new RectOffset(10, 10, 8, 8);
 
                 string speechText = activeSpeechNewari + "\n" + activeSpeechEnglish;
+                float guiY = Screen.height - screenPos.y;
+                float boxWidth = 400f;
+                float boxHeight = Mathf.Max(64f, bubbleStyle.CalcHeight(new GUIContent(speechText), boxWidth));
+                Rect bubbleRect = new Rect(screenPos.x - boxWidth * 0.5f, guiY - boxHeight - 15f, boxWidth, boxHeight);
                 GUI.Box(bubbleRect, speechText, bubbleStyle);
             }
         }
