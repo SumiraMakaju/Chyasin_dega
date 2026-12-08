@@ -56,10 +56,12 @@ public class ThirdPersonOrbitCamera : MonoBehaviour
         float scroll = 0f;
         float keyZoom = 0f;
 
+        bool canOrbit = (HeritageLoreManager.Instance == null || !HeritageLoreManager.Instance.isCardOpen);
+
 #if ENABLE_INPUT_SYSTEM
         if (Mouse.current != null)
         {
-            isOrbiting = Mouse.current.rightButton.isPressed;
+            isOrbiting = canOrbit && (Mouse.current.rightButton.isPressed || Mouse.current.leftButton.isPressed);
             Vector2 delta = Mouse.current.delta.ReadValue();
             mouseX = delta.x;
             mouseY = delta.y;
@@ -79,7 +81,7 @@ public class ThirdPersonOrbitCamera : MonoBehaviour
             if (Keyboard.current.minusKey.isPressed || Keyboard.current.numpadMinusKey.isPressed) keyZoom -= 1f;
         }
 #else
-        isOrbiting = Input.GetMouseButton(1);
+        isOrbiting = canOrbit && (Input.GetMouseButton(1) || Input.GetMouseButton(0));
         mouseX = Input.GetAxis("Mouse X") * 12f;
         mouseY = Input.GetAxis("Mouse Y") * 12f;
 
@@ -93,11 +95,11 @@ public class ThirdPersonOrbitCamera : MonoBehaviour
         if (Input.GetKey(KeyCode.Minus) || Input.GetKey(KeyCode.KeypadMinus)) keyZoom -= 1f;
 #endif
 
-        // Right-click orbit rotation (frame-rate independent, calibrated sensitivity)
+        // Left/Right-click orbit rotation (frame-rate independent, calibrated sensitivity)
         if (isOrbiting)
         {
-            currentX += mouseX * (xSpeed * 0.002f);
-            currentY -= mouseY * (ySpeed * 0.002f);
+            currentX += mouseX * (xSpeed * 0.003f);
+            currentY -= mouseY * (ySpeed * 0.003f);
         }
 
         currentY = Mathf.Clamp(currentY, yMinLimit, yMaxLimit);

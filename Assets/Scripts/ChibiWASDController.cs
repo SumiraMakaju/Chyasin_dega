@@ -549,7 +549,7 @@ public class ChibiWASDController : MonoBehaviour
             string info = "Chibi Controls:\n" +
                           "- W, A, S, D : Walk   |   Left Shift : Run\n" +
                           "- Space : Jump        |   Scroll / (+ / -) : Zoom In & Out\n" +
-                          "- Right-Click + Drag  : Orbit 360° / Look Up at Sky\n" +
+                          "- Left/Right-Click + Drag : Orbit 360° / Look Up at Sky\n" +
                           "- E : Claim / Read Lore Relic\n" +
                           "- G (or 1) : Wave & Greet   |   Q (or 2) : Head Tilt   |   F (or 3) : Smile [" + smileState + "]";
 
