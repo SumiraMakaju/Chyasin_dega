@@ -122,13 +122,6 @@ public class ChibiWASDController : MonoBehaviour
                 DynamicGI.UpdateEnvironment();
             }
 
-            // Ensure Mountain Top Environment (Cliffs, Himalayan Pine Trees & Sea of Clouds) is active
-            if (FindAnyObjectByType<MountainEnvironmentBuilder>() == null)
-            {
-                GameObject mtn = new GameObject("Mountain_Environment_Builder");
-                mtn.AddComponent<MountainEnvironmentBuilder>();
-            }
-
             foreach (Transform child in transform)
             {
                 if (child.localPosition.sqrMagnitude > 1.0f)

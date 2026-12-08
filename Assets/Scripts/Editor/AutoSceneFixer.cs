@@ -185,24 +185,6 @@ public static class AutoSceneFixer
 
             EditorUtility.SetDirty(loreObj);
             EditorUtility.SetDirty(loreMgr);
-
-            // 7. Clean up any conflicting procedural cliff meshes and spawn REAL Forst Conifers
-            GameObject oldMtn = GameObject.Find("Mountain_Top_Environment");
-            if (oldMtn != null) Object.DestroyImmediate(oldMtn);
-
-            GameObject mtnObj = GameObject.Find("Mountain_Environment_Builder");
-            if (mtnObj == null)
-            {
-                mtnObj = new GameObject("Mountain_Environment_Builder");
-            }
-            MountainEnvironmentBuilder mtnBuilder = mtnObj.GetComponent<MountainEnvironmentBuilder>();
-            if (mtnBuilder == null)
-            {
-                mtnBuilder = mtnObj.AddComponent<MountainEnvironmentBuilder>();
-            }
-            mtnBuilder.BuildEnvironment();
-            EditorUtility.SetDirty(mtnObj);
-            EditorUtility.SetDirty(mtnBuilder);
         }
 
         EditorSceneManager.MarkSceneDirty(EditorSceneManager.GetActiveScene());
