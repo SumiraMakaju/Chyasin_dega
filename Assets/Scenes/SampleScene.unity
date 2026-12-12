@@ -15,9 +15,9 @@ RenderSettings:
   m_ObjectHideFlags: 0
   serializedVersion: 10
   m_Fog: 1
-  m_FogColor: {r: 0.72, g: 0.8, b: 0.9, a: 1}
-  m_FogMode: 2
-  m_FogDensity: 0.0035
+  m_FogColor: {r: 0.84, g: 0.89, b: 0.96, a: 1}
+  m_FogMode: 3
+  m_FogDensity: 0.02
   m_LinearFogStart: 0
   m_LinearFogEnd: 300
   m_AmbientSkyColor: {r: 0.212, g: 0.227, b: 0.259, a: 1}
@@ -1542,9 +1542,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: GaussianSplatting::GaussianSplatting.Runtime.GaussianSplatRenderer
   m_SourcePath: Assets/models/chyasindega1_cleaned.ply
-  m_SplatScale: 1
+  m_SplatScale: 1.08
   m_OpacityScale: 1
-  m_SHOrder: 3
+  m_SHOrder: 1
 --- !u!4 &921901366
 Transform:
   m_ObjectHideFlags: 0
@@ -1556,7 +1556,7 @@ Transform:
   m_LocalRotation: {x: -0.9548513, y: -0.054579247, z: -0.2194713, w: 0.19264568}
   m_LocalPosition: {x: 0.39, y: 1.76, z: 1.92}
   m_LocalScale: {x: 3, y: 3, z: 3}
-  m_ConstrainProportionsScale: 0
+  m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: -23.07, y: -205.639, z: 178.775}
